@@ -1,5 +1,5 @@
 name: Build APK
-on: workflow_dispatch
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - run: unzip AshiCL_fixed.zip
+      - run: unzip -o *.zip
       - run: gradle -p AshiCL_Android_Project assembleDebug
       - uses: actions/upload-artifact@v4
         with:
